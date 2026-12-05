@@ -3,7 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Bryan Thomas</title>
+  <title>Bryan Thomas | Data, Security &amp; Software Engineering</title>
+  <meta name="description" content="Bryan Thomas, CS student at Kent State working across data analytics, applied security and software engineering. Post-quantum cryptography projects, data analysis and full-stack tools. Seeking Summer 2027 internships.">
+  <meta name="theme-color" content="#040810">
+  <link rel="canonical" href="https://accidentalspaceman.github.io/Portfolio-Website/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23040810'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%23b44bff' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M17 21l13 11-13 11' fill='none' stroke='%23b44bff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%2300eeff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bryan Thomas">
+  <meta property="og:title" content="Bryan Thomas | Data, Security &amp; Software Engineering">
+  <meta property="og:description" content="CS @ Kent State. Post-quantum key exchange, crypto inventory tooling, data analysis and full-stack apps. Seeking Summer 2027 internships.">
+  <meta property="og:url" content="https://accidentalspaceman.github.io/Portfolio-Website/">
+  <meta property="og:image" content="https://accidentalspaceman.github.io/Portfolio-Website/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bryan Thomas: Data, Security and Software Engineering. CS student at Kent State.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bryan Thomas | Data, Security &amp; Software Engineering">
+  <meta name="twitter:description" content="CS @ Kent State. Post-quantum key exchange, crypto inventory tooling, data analysis and full-stack apps.">
+  <meta name="twitter:image" content="https://accidentalspaceman.github.io/Portfolio-Website/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap">
   <style>
@@ -257,36 +275,47 @@
   .hero-desc { color: var(--text); font-size: 1.05rem; line-height: 1.75; margin-bottom: 40px; opacity: 0.85; max-width: 520px; }
   .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
 
-  /* Terminal decoration */
+  /* Interactive terminal */
   .hero-terminal {
-    display: inline-block;
-    background: rgba(7,13,28,0.9);
-    border: 1px solid rgba(0,238,255,0.15);
+    width: 100%; max-width: 580px;
+    background: rgba(7,13,28,0.92);
+    border: 1px solid rgba(0,238,255,0.18);
     border-radius: 4px;
-    padding: 14px 18px;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    line-height: 1.8;
-    max-width: 420px;
-    position: relative;
-    box-shadow: 0 0 24px rgba(0,238,255,0.04), inset 0 0 20px rgba(0,0,0,0.3);
+    font-size: 0.75rem;
+    line-height: 1.75;
+    box-shadow: 0 0 28px rgba(0,238,255,0.05), inset 0 0 20px rgba(0,0,0,0.3);
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .hero-terminal::before {
-    content: '● ● ●';
-    position: absolute;
-    top: 8px; left: 12px;
-    font-size: 0.5rem;
-    letter-spacing: 4px;
-    color: var(--muted);
+  .hero-terminal:focus-within { border-color: rgba(0,238,255,0.45); box-shadow: 0 0 32px rgba(0,238,255,0.12); }
+  .ht-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 7px 14px; border-bottom: 1px solid var(--border-soft);
+    font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em;
   }
-  .hero-terminal .ht-lines { margin-top: 10px; }
-  .ht-line { display: flex; gap: 8px; }
-  .ht-prompt { color: var(--purple); flex-shrink: 0; }
+  .ht-dots { letter-spacing: 4px; font-size: 0.5rem; }
+  .ht-body {
+    padding: 12px 16px 14px; height: 230px; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: var(--border-mid) transparent;
+  }
+  .ht-line { white-space: pre-wrap; word-break: break-word; min-height: 1.75em; }
+  .ht-prompt { color: var(--purple); }
   .ht-cmd { color: var(--text-strong); }
-  .ht-out { color: var(--muted); padding-left: 16px; }
+  .ht-out { color: var(--text); }
+  .ht-dim { color: var(--muted); }
+  .ht-purple { color: var(--purple); }
   .ht-green { color: var(--green); }
   .ht-cyan { color: var(--cyan); }
   .ht-yellow { color: var(--yellow); }
+  .ht-link { color: var(--cyan); text-decoration: underline; text-decoration-color: rgba(0,238,255,0.35); text-underline-offset: 2px; }
+  .ht-link:hover { text-decoration-color: var(--cyan); }
+  .ht-input-row { display: flex; gap: 8px; align-items: center; cursor: text; }
+  .ht-input {
+    flex: 1; min-width: 0; background: transparent; border: 0; outline: none;
+    color: var(--text-strong); font: inherit; caret-color: var(--cyan); padding: 0;
+  }
+  @media (max-width: 480px) { .hero-terminal { font-size: 0.66rem; } .ht-body { padding: 10px 12px 12px; } }
+  @media (hover: none) { .ht-input { font-size: 16px; } }
 
   .btn-primary {
     display: inline-flex; align-items: center; gap: 8px;
@@ -424,6 +453,50 @@
     letter-spacing: 0.04em; margin-bottom: 28px; line-height: 1.6;
   }
   .projects-lead em { color: var(--cyan); font-style: normal; }
+
+  /* Key-size chart */
+  .pq-panel {
+    margin: 0 0 28px; padding: 22px 24px;
+    background: var(--surface); border: 1px solid var(--border-soft); border-radius: 2px;
+  }
+  .pq-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 6px 16px; margin-bottom: 20px; font-family: var(--font-mono);
+  }
+  .pq-title { font-size: 0.72rem; color: var(--text-strong); letter-spacing: 0.08em; text-transform: uppercase; }
+  .pq-src { font-size: 0.68rem; color: var(--muted); }
+  .pq-src a { color: var(--cyan); text-decoration: none; }
+  .pq-src a:hover { text-decoration: underline; }
+  .pq-rows { display: flex; flex-direction: column; gap: 16px; }
+  .pq-row { display: grid; grid-template-columns: 210px 1fr 76px; gap: 16px; align-items: center; }
+  .pq-name { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-strong); line-height: 1.35; }
+  .pq-name small { display: block; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.02em; }
+  .pq-track {
+    display: flex; height: 14px; background: var(--surface-2);
+    border: 1px solid var(--border-soft); border-radius: 1px; overflow: hidden;
+  }
+  .pq-seg { height: 100%; width: 0; transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .pq-row:nth-child(2) .pq-seg { transition-delay: 0.15s; }
+  .pq-row:nth-child(3) .pq-seg { transition-delay: 0.3s; }
+  .pq-c { background: var(--purple); box-shadow: 0 0 10px rgba(180,75,255,0.5); }
+  .pq-s { background: var(--cyan); box-shadow: 0 0 10px rgba(0,238,255,0.4); }
+  .pq-track .pq-s { border-left: 1px solid var(--bg); }
+  .pq-val {
+    font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-strong);
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
+  .pq-legend {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px;
+    font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted);
+  }
+  .pq-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; box-shadow: none; }
+  .pq-note { margin-left: auto; color: var(--cyan); }
+  @media (max-width: 600px) {
+    .pq-panel { padding: 18px 16px; }
+    .pq-row { grid-template-columns: 1fr auto; gap: 6px 12px; }
+    .pq-name { grid-column: 1 / -1; }
+    .pq-note { margin-left: 0; }
+  }
   .project-card {
     background: var(--surface); border: 1px solid var(--border-soft); border-radius: 2px;
     padding: 28px; display: flex; flex-direction: column; gap: 14px;
@@ -591,12 +664,16 @@
         Get in Touch
       </a>
     </div>
-    <div class="hero-terminal" aria-hidden="true">
-      <div class="ht-lines">
-        <div class="ht-line"><span class="ht-prompt">$</span><span class="ht-cmd"> cryptoinv scan ./portfolio</span></div>
-        <div class="ht-line ht-out">&gt; Scanning 7 projects across 6 languages<span class="ht-yellow">...</span></div>
-        <div class="ht-line ht-out">&gt; BROKEN: <span class="ht-green">0</span> &nbsp; LEGACY: <span class="ht-green">0</span> &nbsp; CURRENT: <span class="ht-cyan">∞</span></div>
-        <div class="ht-line ht-out">&gt; Quantum status: <span class="ht-green">SAFE ✓</span></div>
+    <div class="hero-terminal" id="term">
+      <div class="ht-bar" aria-hidden="true"><span class="ht-dots">● ● ●</span><span>guest@bthomas: ~</span></div>
+      <div class="ht-body" id="term-body">
+        <div id="term-out" role="log" aria-live="polite" aria-label="Terminal output">
+          <div class="ht-line"><span class="ht-dim">bthomas.sh: a real prompt, mostly. Type </span><span class="ht-cyan">help</span><span class="ht-dim"> and press Enter.</span></div>
+        </div>
+        <label class="ht-input-row" for="term-input">
+          <span class="ht-prompt" aria-hidden="true">guest@bthomas:~$</span>
+          <input id="term-input" class="ht-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command">
+        </label>
       </div>
     </div>
   </div>
@@ -707,6 +784,34 @@
   <div class="section-label" aria-hidden="true">projects</div>
   <h2 id="projects-heading" class="section-title">Things I've built.</h2>
   <p class="projects-lead">// Security series — <em>learn the primitives → inventory them → deploy the post-quantum replacements.</em></p>
+  <figure class="pq-panel">
+    <figcaption class="pq-head">
+      <span class="pq-title">Key exchange cost: bytes on the wire per TLS handshake</span>
+      <span class="pq-src">measured in <a href="https://github.com/AccidentalSpaceMan/pq-key-exchange-lab" target="_blank" rel="noopener">pq-key-exchange-lab</a></span>
+    </figcaption>
+    <div class="pq-rows">
+      <div class="pq-row">
+        <div class="pq-name">X25519<small>classical · today's default</small></div>
+        <div class="pq-track"><span class="pq-seg pq-c" data-bytes="32" title="Client key share: 32 bytes"></span><span class="pq-seg pq-s" data-bytes="32" title="Server key share: 32 bytes"></span></div>
+        <div class="pq-val">64 B</div>
+      </div>
+      <div class="pq-row">
+        <div class="pq-name">ML-KEM-768<small>post-quantum only</small></div>
+        <div class="pq-track"><span class="pq-seg pq-c" data-bytes="1184" title="Client key share: 1,184 bytes"></span><span class="pq-seg pq-s" data-bytes="1088" title="Server key share: 1,088 bytes"></span></div>
+        <div class="pq-val">2,272 B</div>
+      </div>
+      <div class="pq-row">
+        <div class="pq-name">X25519MLKEM768<small>hybrid · what Chrome ships</small></div>
+        <div class="pq-track"><span class="pq-seg pq-c" data-bytes="1216" title="Client key share: 1,216 bytes"></span><span class="pq-seg pq-s" data-bytes="1120" title="Server key share: 1,120 bytes"></span></div>
+        <div class="pq-val">2,336 B</div>
+      </div>
+    </div>
+    <div class="pq-legend">
+      <span><i class="pq-c"></i>client key share</span>
+      <span><i class="pq-s"></i>server key share</span>
+      <span class="pq-note">36× the bytes, still under 0.5 ms of CPU</span>
+    </div>
+  </figure>
   <div class="projects-grid">
 
     <article class="project-card">
@@ -911,6 +1016,7 @@
     boot.classList.add('fade-out');
     setTimeout(function() { boot.classList.add('hidden'); }, 650);
     startScramble();
+    setTimeout(termDemo, 1800);
   }
 
   document.addEventListener('click', dismissBoot, { once: true });
@@ -1063,6 +1169,226 @@
     if (heroBg) heroBg.style.transform = 'translate(' + (cx2 * -18) + 'px, ' + (cy2 * -12) + 'px)';
     if (heroGlow) heroGlow.style.transform = 'translateY(-50%) translate(' + (cx2 * 25) + 'px, ' + (cy2 * 20) + 'px)';
   });
+
+  /* ── Interactive terminal ── */
+  var termEl = document.getElementById('term');
+  var termBody = document.getElementById('term-body');
+  var termOut = document.getElementById('term-out');
+  var termIn = document.getElementById('term-input');
+  var GH = 'https://github.com/AccidentalSpaceMan';
+  var PROJECTS = [
+    ['Post-Quantum Key Exchange Lab', 'security', GH + '/pq-key-exchange-lab'],
+    ['Crypto Inventory Scanner', 'security', GH + '/crypto-inventory-scanner'],
+    ['Crypto Primitive Playground', 'security', GH + '/crypto-primitive-playground'],
+    ['AI Job Hunting Agent', 'automation', GH],
+    ['Grammy Website Performance Analysis', 'data', GH],
+    ['Intel Sustainability Analysis', 'data', GH],
+    ['Killjoys App', 'android', GH]
+  ];
+  var cmdHistory = [], histIdx = 0, busy = false, userTyped = false;
+
+  function t(text, cls) { return { text: text, cls: cls }; }
+  function pad(s, n) { while (s.length < n) s += ' '; return s; }
+
+  // Parts are plain strings, t() spans or {text, href} links; all set via textContent.
+  function termLine() {
+    var div = document.createElement('div');
+    div.className = 'ht-line';
+    for (var i = 0; i < arguments.length; i++) {
+      var part = arguments[i], el;
+      if (typeof part === 'string') {
+        el = document.createElement('span'); el.className = 'ht-out'; el.textContent = part;
+      } else if (part.href) {
+        el = document.createElement('a'); el.className = 'ht-link'; el.href = part.href; el.textContent = part.text;
+        if (part.href.indexOf('http') === 0) { el.target = '_blank'; el.rel = 'noopener'; }
+      } else {
+        el = document.createElement('span'); el.className = part.cls; el.textContent = part.text;
+      }
+      div.appendChild(el);
+    }
+    termOut.appendChild(div);
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  var COMMANDS = {
+    help: function() {
+      termLine(t('available commands', 'ht-dim'));
+      [['whoami', 'who is this'],
+       ['projects', 'list projects (open <n> to view one)'],
+       ['skills', 'what I work with'],
+       ['scan', 'run cryptoinv against this site'],
+       ['resume', 'download my resume'],
+       ['contact', 'ways to reach me'],
+       ['clear', 'clear the screen']].forEach(function(c) {
+        termLine(t('  ' + pad(c[0], 10), 'ht-cyan'), c[1]);
+      });
+      termLine(t('  psst: try ', 'ht-dim'), t('sudo hire bryan', 'ht-purple'));
+    },
+    whoami: function() {
+      termLine(t('Bryan Thomas', 'ht-cmd'), ', CS student @ Kent State');
+      termLine('data analytics · applied security · software engineering');
+      termLine('status: ', t('seeking Summer 2027 internships', 'ht-green'));
+    },
+    projects: function() {
+      PROJECTS.forEach(function(p, i) {
+        termLine(t('  ' + (i + 1) + '  ', 'ht-purple'), pad(p[0], 37), t('[' + p[1] + ']', 'ht-dim'));
+      });
+      termLine(t('type ', 'ht-dim'), t('open <n>', 'ht-cyan'), t(' to view one on GitHub', 'ht-dim'));
+    },
+    open: function(args) {
+      var n = parseInt(args[0], 10);
+      if (!(n >= 1 && n <= PROJECTS.length)) { termLine(t('usage: open <1-' + PROJECTS.length + '>', 'ht-yellow')); return; }
+      var p = PROJECTS[n - 1];
+      termLine('opening ', { text: p[0], href: p[2] }, ' …');
+      window.open(p[2], '_blank', 'noopener');
+    },
+    skills: function() {
+      [['languages', 'Python · SQL · Kotlin · Java · C++ · JavaScript'],
+       ['security', 'Cryptography · TLS 1.3 · ML-KEM · CBOM / SARIF'],
+       ['data', 'Pandas · Plotly · Jupyter · Tableau · Excel'],
+       ['mobile', 'Android SDK · Jetpack Compose · Firebase · Room'],
+       ['tools', 'GitHub · GitHub Actions · VS Code · Anthropic API']].forEach(function(s) {
+        termLine(t('  ' + pad(s[0], 11), 'ht-cyan'), s[1]);
+      });
+    },
+    scan: function() {
+      var steps = [
+        [t('cryptoinv v0.9.0', 'ht-purple'), ': scanning ./portfolio …'],
+        [t('  CURRENT  ', 'ht-green'), pad('AES-256-GCM', 13), t('crypto-primitive-playground', 'ht-dim')],
+        [t('  CURRENT  ', 'ht-green'), pad('SHA-384', 13), t('crypto-primitive-playground', 'ht-dim')],
+        [t('  CURRENT  ', 'ht-green'), pad('Ed25519', 13), t('crypto-primitive-playground', 'ht-dim')],
+        [t('  CURRENT  ', 'ht-green'), pad('ML-KEM-768', 13), t('pq-key-exchange-lab · group 0x11EC', 'ht-dim')],
+        [t('  HYBRID   ', 'ht-cyan'), pad('X25519', 13), t('paired with ML-KEM-768', 'ht-dim')],
+        ['summary: BROKEN ', t('0', 'ht-green'), ' · LEGACY ', t('0', 'ht-green'), ' · CURRENT ', t('5', 'ht-cyan')],
+        ['unprotected quantum-vulnerable key exchange: ', t('none ✓', 'ht-green')]
+      ];
+      busy = true;
+      steps.forEach(function(s, i) {
+        setTimeout(function() {
+          termLine.apply(null, s);
+          if (i === steps.length - 1) busy = false;
+        }, 170 * i + 120);
+      });
+    },
+    resume: function() {
+      termLine('downloading ', t('BryanThomasResume.pdf', 'ht-cyan'), ' …');
+      var a = document.createElement('a');
+      a.href = 'BryanThomasResume.pdf';
+      a.download = 'BryanThomasResume.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+    },
+    contact: function() {
+      termLine(t('  email     ', 'ht-cyan'), { text: 'thomas.bryan0926@gmail.com', href: 'mailto:thomas.bryan0926@gmail.com' });
+      termLine(t('  github    ', 'ht-cyan'), { text: 'github.com/AccidentalSpaceMan', href: GH });
+      termLine(t('  linkedin  ', 'ht-cyan'), { text: 'linkedin.com/in/bryan-thomas-363469164', href: 'https://www.linkedin.com/in/bryan-thomas-363469164/' });
+    },
+    ls: function() { termLine(t('about.txt  contact.txt  projects/  resume.pdf', 'ht-cyan')); },
+    cat: function(args) {
+      var f = (args[0] || '').replace(/^\.\//, '');
+      if (f === 'about.txt') return COMMANDS.whoami();
+      if (f === 'contact.txt') return COMMANDS.contact();
+      if (f === 'resume.pdf') return termLine('binary file. Try ', t('resume', 'ht-cyan'));
+      if (f === 'projects' || f === 'projects/') return termLine('cat: projects: Is a directory. Try ', t('projects', 'ht-cyan'));
+      termLine('cat: ' + (f || 'missing file name') + ': No such file');
+    },
+    echo: function(args) { termLine(args.join(' ')); },
+    clear: function() { termOut.textContent = ''; },
+    exit: function() { termLine('there is no escape. Try ', t('contact', 'ht-cyan'), ' instead.'); },
+    sudo: function(args) {
+      if (args.join(' ').toLowerCase().indexOf('hire') !== 0) {
+        termLine('guest is not in the sudoers file. This incident will be reported.');
+        return;
+      }
+      busy = true;
+      termLine(t('[sudo] password for recruiter: ', 'ht-dim'), '********');
+      setTimeout(function() { termLine(t('access granted ✓', 'ht-green'), ' opening a secure channel …'); }, 500);
+      setTimeout(function() {
+        busy = false;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      }, 1400);
+    }
+  };
+
+  function runCommand(raw) {
+    var input = raw.trim();
+    termLine(t('guest@bthomas:~$ ', 'ht-prompt'), t(input, 'ht-cmd'));
+    if (!input) return;
+    cmdHistory.push(input);
+    histIdx = cmdHistory.length;
+    var parts = input.split(/\s+/);
+    var name = parts[0].toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(COMMANDS, name)) COMMANDS[name](parts.slice(1));
+    else termLine('command not found: ' + parts[0] + '. Type ', t('help', 'ht-cyan'));
+  }
+
+  termIn.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      userTyped = true;
+      if (busy) return;
+      var v = termIn.value;
+      termIn.value = '';
+      runCommand(v);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (histIdx > 0) { histIdx--; termIn.value = cmdHistory[histIdx]; }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (histIdx < cmdHistory.length - 1) { histIdx++; termIn.value = cmdHistory[histIdx]; }
+      else { histIdx = cmdHistory.length; termIn.value = ''; }
+    } else if (e.key === 'Tab') {
+      var v2 = termIn.value.trim().toLowerCase();
+      if (!v2) return;
+      var matches = Object.keys(COMMANDS).filter(function(k) { return k.indexOf(v2) === 0; });
+      if (!matches.length) return;
+      e.preventDefault();
+      if (matches.length === 1) termIn.value = matches[0] + ' ';
+      else termLine(t(matches.join('  '), 'ht-dim'));
+    } else {
+      userTyped = true;
+    }
+  });
+
+  termEl.addEventListener('click', function(e) {
+    if (e.target.closest('a') || String(window.getSelection())) return;
+    termIn.focus({ preventScroll: true });
+  });
+
+  // Types `scan` on its own once after load, unless the visitor got there first.
+  function termDemo() {
+    if (userTyped || busy || termIn.value) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cmd = 'scan', i = 0;
+    var id = setInterval(function() {
+      if (userTyped) { clearInterval(id); return; }
+      termIn.value = cmd.slice(0, ++i);
+      if (i >= cmd.length) {
+        clearInterval(id);
+        setTimeout(function() {
+          if (userTyped) return;
+          termIn.value = '';
+          runCommand(cmd);
+        }, 350);
+      }
+    }, 110);
+  }
+
+  /* ── Key-size chart ── */
+  var PQ_MAX = 2336;
+  function fillPq(row) {
+    row.querySelectorAll('.pq-seg').forEach(function(seg) {
+      seg.style.width = (parseInt(seg.dataset.bytes, 10) / PQ_MAX * 100) + '%';
+    });
+  }
+  var pqRows = document.querySelectorAll('.pq-row');
+  var pqObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      fillPq(entry.target);
+      pqObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+  pqRows.forEach(function(r) { pqObserver.observe(r); });
 
   /* ── Role cycling ── */
   var roles = [

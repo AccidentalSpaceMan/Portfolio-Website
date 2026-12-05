@@ -15,6 +15,9 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 - Glitch animation on the hero heading
 - Scroll-triggered fade-in animations via IntersectionObserver
 - Cycling role text in the hero
+- Interactive terminal in the hero (`help`, `projects`, `scan`, `resume`, `contact`, and an easter egg)
+- Animated key-size chart comparing X25519, ML-KEM-768 and the X25519MLKEM768 hybrid
+- Link-preview (Open Graph / Twitter card) tags and favicon
 - Fixed nav with backdrop blur
 - Responsive layout (mobile-friendly)
 - Resume download link
@@ -34,6 +37,8 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 | `index.html` | The entire site — all CSS and JS are inline |
 | `Headshot.png` | Profile photo |
 | `BryanThomasResume.pdf` | Resume (downloaded when clicking the resume link) |
+| `og-image.png` | 1200×630 link-preview image for LinkedIn, Slack, iMessage, etc. |
+| `apple-touch-icon.png` | Home-screen icon for iOS |
 
 ## Deployment
 
